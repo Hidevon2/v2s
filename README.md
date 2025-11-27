@@ -1,36 +1,88 @@
-This is a [Next.js](https://nextjs.org) project bootstrapped with [`create-next-app`](https://nextjs.org/docs/app/api-reference/cli/create-next-app).
+# Clothing Business Analytics System
 
-## Getting Started
+A full-stack business analytics system for a clothing store built with Next.js (frontend), PHP (backend), and MySQL (database).
 
-First, run the development server:
+## Project Structure
 
-```bash
-npm run dev
-# or
-yarn dev
-# or
-pnpm dev
-# or
-bun dev
+```
+├── database/
+│   └── clothing_db.sql          # Database schema and sample data
+├── htdocs/
+│   └── clothing-api/
+│       ├── db.php               # Database connection
+│       ├── get_sales.php        # API endpoint for sales data
+│       ├── get_products.php     # API endpoint for products
+│       └── add_product.php     # API endpoint to add products
+├── app/
+│   ├── layout.jsx              # Root layout
+│   ├── page.jsx                # Home page
+│   └── sales/
+│       └── page.jsx            # Sales analytics page
+└── package.json                # Next.js dependencies
+
 ```
 
-Open [http://localhost:3000](http://localhost:3000) with your browser to see the result.
+## Setup Instructions
 
-You can start editing the page by modifying `app/page.tsx`. The page auto-updates as you edit the file.
+### 1. Database Setup
 
-This project uses [`next/font`](https://nextjs.org/docs/app/building-your-application/optimizing/fonts) to automatically optimize and load [Geist](https://vercel.com/font), a new font family for Vercel.
+1. Open MySQL (XAMPP/WAMP/MAMP or standalone MySQL)
+2. Import the database:
+   ```sql
+   mysql -u root -p < database/clothing_db.sql
+   ```
+   Or use phpMyAdmin to import `database/clothing_db.sql`
 
-## Learn More
+### 2. PHP Backend Setup
 
-To learn more about Next.js, take a look at the following resources:
+1. Copy the `htdocs/clothing-api` folder to your web server's htdocs directory:
+   - **XAMPP**: `C:\xampp\htdocs\clothing-api`
+   - **WAMP**: `C:\wamp64\www\clothing-api`
+   - **MAMP**: `/Applications/MAMP/htdocs/clothing-api`
 
-- [Next.js Documentation](https://nextjs.org/docs) - learn about Next.js features and API.
-- [Learn Next.js](https://nextjs.org/learn) - an interactive Next.js tutorial.
+2. Update `htdocs/clothing-api/db.php` with your MySQL credentials if different from default:
+   ```php
+   $username = 'root';
+   $password = '';
+   ```
 
-You can check out [the Next.js GitHub repository](https://github.com/vercel/next.js) - your feedback and contributions are welcome!
+3. Test the API endpoints:
+   - `http://localhost/clothing-api/get_sales.php`
+   - `http://localhost/clothing-api/get_products.php`
 
-## Deploy on Vercel
+### 3. Next.js Frontend Setup
 
-The easiest way to deploy your Next.js app is to use the [Vercel Platform](https://vercel.com/new?utm_medium=default-template&filter=next.js&utm_source=create-next-app&utm_campaign=create-next-app-readme) from the creators of Next.js.
+1. Install dependencies:
+   ```bash
+   npm install
+   ```
 
-Check out our [Next.js deployment documentation](https://nextjs.org/docs/app/building-your-application/deploying) for more details.
+2. Run the development server:
+   ```bash
+   npm run dev
+   ```
+
+3. Open [http://localhost:3000/sales](http://localhost:3000/sales) in your browser
+
+## Features
+
+- **Database**: MySQL with products and sales tables
+- **Backend API**: PHP REST API with CORS support
+- **Frontend**: Next.js with React hooks (useState, useEffect)
+- **Sales Analytics**: Monthly sales summary table showing seasonal trends
+
+## API Endpoints
+
+- `GET /clothing-api/get_sales.php` - Returns monthly aggregated sales data
+- `GET /clothing-api/get_products.php` - Returns all products
+- `POST /clothing-api/add_product.php` - Adds a new product
+
+## Expected Sales Pattern
+
+The sales data shows seasonal trends:
+- **Jan-Aug**: Normal sales (lower volume)
+- **September**: Rise in sales (early shopping)
+- **October**: High sales (PH early Christmas)
+- **November**: Spike in sales (11.11 Sale)
+- **December**: Peak sales (Christmas)
+
